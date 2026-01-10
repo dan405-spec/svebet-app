@@ -6,268 +6,60 @@
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        :root {
-            --gold: #D4AF37;
-            --gold-gradient: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
-            --bg: #050505;
-            --glass: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(212, 175, 55, 0.3);
-        }
-
-        body {
-            background-color: var(--bg);
-            color: white;
-            font-family: 'Inter', -apple-system, sans-serif;
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
-            -webkit-user-select: none;
-        }
-
-        /* Effetto particelle di sfondo */
-        #particles {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1;
-            background: radial-gradient(circle at center, #111 0%, #050505 100%);
-        }
-
-        /* Schermata di caricamento */
-        #loader {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--bg);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            transition: opacity 0.8s ease;
-        }
-
-        .loader-logo {
-            font-size: 40px;
-            font-weight: 900;
-            background: var(--gold-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); opacity: 0.8; }
-            50% { transform: scale(1.05); opacity: 1; }
-            100% { transform: scale(1); opacity: 0.8; }
-        }
-
-        /* Contenuto Principale */
-        .container {
-            padding: 20px;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.8s ease;
-        }
-
-        .container.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .header h1 {
-            font-size: 14px;
-            letter-spacing: 5px;
-            color: var(--gold);
-            text-transform: uppercase;
-            margin-bottom: 5px;
-        }
-
-        /* Card lussuose */
-        .card {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            padding: 25px;
-            margin-bottom: 20px;
-            position: relative;
-            backdrop-filter: blur(15px);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .card:active {
-            transform: scale(0.97);
-            border-color: var(--gold);
-        }
-
-        .card-icon {
-            font-size: 30px;
-            margin-bottom: 15px;
-            background: var(--gold-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .card-title {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 5px;
-        }
-
-        .card-price {
-            font-size: 28px;
-            font-weight: 900;
-            color: #fff;
-            margin-bottom: 10px;
-        }
-
-        .price-badge {
-            background: var(--gold-gradient);
-            color: #000;
-            padding: 2px 10px;
-            border-radius: 50px;
-            font-size: 12px;
-            font-weight: bold;
-            margin-left: 10px;
-            vertical-align: middle;
-        }
-
-        .card-features {
-            list-style: none;
-            padding: 0;
-            margin: 15px 0;
-            font-size: 13px;
-            color: #888;
-        }
-
-        .card-features li {
-            margin-bottom: 5px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
+        :root { --gold: #D4AF37; --gold-gradient: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C); --bg: #050505; --glass: rgba(255, 255, 255, 0.03); --glass-border: rgba(212, 175, 55, 0.3); }
+        body { background-color: var(--bg); color: white; font-family: 'Inter', -apple-system, sans-serif; margin: 0; padding: 0; overflow-x: hidden; -webkit-user-select: none; }
+        #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: radial-gradient(circle at center, #111 0%, #050505 100%); }
+        #loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1000; transition: opacity 0.8s ease; }
+        .loader-logo { font-size: 40px; font-weight: 900; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); opacity: 0.8; } }
+        .container { padding: 20px; opacity: 0; transform: translateY(20px); transition: all 0.8s ease; }
+        .container.visible { opacity: 1; transform: translateY(0); }
+        .header { text-align: center; margin-bottom: 40px; }
+        .header h1 { font-size: 14px; letter-spacing: 5px; color: var(--gold); text-transform: uppercase; margin-bottom: 5px; }
+        .card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 24px; padding: 25px; margin-bottom: 20px; position: relative; backdrop-filter: blur(15px); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card:active { transform: scale(0.97); border-color: var(--gold); }
+        .card-icon { font-size: 30px; margin-bottom: 15px; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-title { font-size: 20px; font-weight: 700; margin-bottom: 5px; }
+        .card-price { font-size: 28px; font-weight: 900; color: #fff; margin-bottom: 10px; }
+        .price-badge { background: var(--gold-gradient); color: #000; padding: 2px 10px; border-radius: 50px; font-size: 12px; font-weight: bold; margin-left: 10px; vertical-align: middle; }
+        .card-features { list-style: none; padding: 0; margin: 15px 0; font-size: 13px; color: #888; }
+        .card-features li { margin-bottom: 5px; display: flex; align-items: center; gap: 8px; }
         .card-features i { color: var(--gold); font-size: 10px; }
-
-        .btn-action {
-            background: #fff;
-            color: #000;
-            border: none;
-            width: 100%;
-            padding: 16px;
-            border-radius: 16px;
-            font-weight: 800;
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-        }
-
-        /* Sezione Upload (Nascosta inizialmente) */
-        #upload-section {
-            display: none;
-            text-align: center;
-        }
-
-        .upload-box {
-            border: 2px dashed var(--glass-border);
-            border-radius: 20px;
-            padding: 40px 20px;
-            margin: 20px 0;
-            color: #888;
-        }
+        .btn-action { background: #fff; color: #000; border: none; width: 100%; padding: 16px; border-radius: 16px; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
     </style>
 </head>
 <body>
-
     <div id="particles"></div>
-
-    <div id="loader">
-        <div class="loader-logo">SVEBET</div>
-        <div style="color: var(--gold); font-size: 10px; letter-spacing: 3px; margin-top: 10px;">SECURE ACCESS</div>
-    </div>
-
+    <div id="loader"><div class="loader-logo">SVEBET</div><div style="color: var(--gold); font-size: 10px; letter-spacing: 3px; margin-top: 10px;">SECURE ACCESS</div></div>
     <div class="container" id="main-content">
-        <div class="header">
-            <h1>Privé Digital Hub</h1>
-            <div style="width: 30px; height: 2px; background: var(--gold); margin: 15px auto;"></div>
-        </div>
+        <div class="header"><h1>Privé Digital Hub</h1><div style="width: 30px; height: 2px; background: var(--gold); margin: 15px auto;"></div></div>
 
-        <div class="card" onclick="showUpload('Fineco')">
+        <div class="card">
             <div class="card-icon"><i class="fas fa-crown"></i></div>
             <div class="card-title">Fineco Exclusive <span class="price-badge">PREMIUM</span></div>
             <div class="card-price">€30,00</div>
-            <ul class="card-features">
-                <li><i class="fas fa-check"></i> Attivazione tramite SPID</li>
-                <li><i class="fas fa-check"></i> Accettazione prioritaria</li>
-                <li><i class="fas fa-check"></i> Pagamento istantaneo</li>
-            </ul>
-            <button class="btn-action">Richiedi Accesso</button>
+            <ul class="card-features"><li><i class="fas fa-check"></i> Attivazione tramite SPID</li><li><i class="fas fa-check"></i> Pagamento istantaneo</li></ul>
+            <button class="btn-action" onclick="selectService('START_UPLOAD|Fineco')">Richiedi Accesso</button>
         </div>
 
-        <div class="card" onclick="showUpload('Bet365')">
+        <div class="card">
             <div class="card-icon"><i class="fas fa-gem"></i></div>
             <div class="card-title">Bet365 Platinum</div>
             <div class="card-price">€20,00</div>
-            <ul class="card-features">
-                <li><i class="fas fa-check"></i> Verifica rapida documenti</li>
-                <li><i class="fas fa-check"></i> Disponibile per nuovi conti</li>
-                <li><i class="fas fa-check"></i> Supporto 24/7</li>
-            </ul>
-            <button class="btn-action">Inizia Pratica</button>
+            <ul class="card-features"><li><i class="fas fa-check"></i> Verifica rapida documenti</li><li><i class="fas fa-check"></i> Disponibile per nuovi conti</li></ul>
+            <button class="btn-action" onclick="selectService('START_UPLOAD|Bet365')">Inizia Pratica</button>
         </div>
-
-        <div class="footer-info" style="text-align: center; color: #444; font-size: 10px; margin-top: 30px;">
-            ENCRYPTED BY SVEBET PROTOCOL v2.4
-        </div>
-    </div>
-
-    <div class="container" id="upload-section">
-        <div class="header">
-            <h1 id="selected-service">DOCUMENTI</h1>
-            <p>Carica i file necessari per procedere</p>
-        </div>
-        <div class="upload-box" onclick="tg.showAlert('Funzione di caricamento integrata in arrivo...')">
-            <i class="fas fa-camera" style="font-size: 40px; margin-bottom: 10px; color: var(--gold);"></i>
-            <p>Scatta o seleziona le foto dei documenti</p>
-        </div>
-        <button class="btn-action" style="background: var(--gold-gradient); margin-bottom: 15px;" onclick="finish()">Invia al Bot</button>
-        <button class="btn-action" style="background: transparent; color: #fff; border: 1px solid #333;" onclick="goBack()">Indietro</button>
+        <div class="footer-info" style="text-align: center; color: #444; font-size: 10px; margin-top: 30px;">ENCRYPTED BY SVEBET PROTOCOL v2.5</div>
     </div>
 
     <script>
         const tg = window.Telegram.WebApp;
-        tg.expand();
-        tg.headerColor = '#050505';
+        tg.expand(); tg.headerColor = '#050505';
+        setTimeout(() => { document.getElementById('loader').style.opacity = '0'; setTimeout(() => { document.getElementById('loader').style.display = 'none'; document.getElementById('main-content').classList.add('visible'); }, 800); }, 1500);
 
-        // Loader logic
-        setTimeout(() => {
-            document.getElementById('loader').style.opacity = '0';
-            setTimeout(() => {
-                document.getElementById('loader').style.display = 'none';
-                document.getElementById('main-content').classList.add('visible');
-            }, 800);
-        }, 1500);
-
-        function showUpload(service) {
+        function selectService(command) {
             tg.HapticFeedback.impactOccurred('heavy');
-            document.getElementById('main-content').style.display = 'none';
-            document.getElementById('upload-section').style.display = 'block';
-            setTimeout(() => document.getElementById('upload-section').classList.add('visible'), 50);
-            document.getElementById('selected-service').innerText = service;
-        }
-
-        function goBack() {
-            document.getElementById('upload-section').style.display = 'none';
-            document.getElementById('main-content').style.display = 'block';
-        }
-
-        function finish() {
-            tg.sendData(document.getElementById('selected-service').innerText);
-            tg.close();
+            tg.sendData(command); // Invia il comando segreto al bot e chiude l'app
         }
     </script>
 </body>
