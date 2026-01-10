@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root { 
+            --gold: #D4AF37; 
+            --gold-gradient: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C); 
+            --bg: #000000; 
+        }
+        body { 
+            background-color: var(--bg); 
+            color: white; 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .header {
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .logo { 
+            font-size: 45px; 
+            font-weight: 900; 
+            background: var(--gold-gradient); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            letter-spacing: 5px;
+            margin: 0;
+        }
+        .sub-logo {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-top: -5px;
+            text-transform: uppercase;
+        }
+        .container { 
+            padding: 20px; 
+            width: 90%;
+            max-width: 400px;
+        }
+        .card { 
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            border: 1px solid rgba(212, 175, 55, 0.3); 
+            border-radius: 24px; 
+            padding: 25px; 
+            margin-bottom: 20px; 
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        h2 { color: white; margin: 0 0 10px 0; font-size: 22px; }
+        p { color: #888; font-size: 14px; margin-bottom: 20px; }
+        .btn { 
+            background: var(--gold-gradient); 
+            color: black; 
+            border: none; 
+            width: 100%; 
+            padding: 16px; 
+            border-radius: 15px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            font-size: 16px;
+            transition: transform 0.2s;
+        }
+        .btn:active { transform: scale(0.98); }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">SVEBET</div>
+        <div class="sub-logo">Luxury Digital Hub</div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>FINECO</h2>
+            <p>Attivazione rapida tramite SPID o Documenti</p>
+            <button class="btn" onclick="invia('START_UPLOAD|Fineco')">RICHIEDI ACCESSO</button>
+        </div>
+
+        <div class="card">
+            <h2>BET365</h2>
+            <p>Bonus benvenuto e verifica immediata</p>
+            <button class="btn" onclick="invia('START_UPLOAD|Bet365')">INIZIA PRATICA</button>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.ready();
+
+        function invia(comando) {
+            tg.sendData(comando);
+        }
+    </script>
+</body>
+</html>
